@@ -2,7 +2,8 @@ import React from 'react'
 import Navbar from '../../components/Navbar'
 import Pic from '../../assets/e-c.png'
 import ProductCard from './ProductCard'
-
+import TestimonialCard from './TestimonialCard'
+import Footer from '../../components/Footer'
 const CUSTOMERREVIEW = [
     {
         title: "10k",
@@ -85,6 +86,12 @@ const Home = () => {
                 </div>
                 <div className='mt-10' >
                     <ProductCard />
+                </div>
+                <div className='mt-10'>
+                    <TestimonialCard />
+                </div>
+                <div className='mt-10'>
+                    <Footer />
                 </div>
             </div>
 

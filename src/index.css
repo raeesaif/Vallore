@@ -1,1 +1,10 @@
 @import "tailwindcss";
+/* PrimeReact Theme (choose one theme you like) */
+@import "primereact/resources/themes/lara-light-blue/theme.css";
+
+/* Core PrimeReact styles */
+@import "primereact/resources/primereact.min.css";
+
+/* PrimeIcons (needed for icons and Toast styles) */
+@import "primeicons/primeicons.css";
+

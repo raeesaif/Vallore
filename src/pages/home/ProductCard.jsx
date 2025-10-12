@@ -1,58 +1,120 @@
-// import React from 'react'
-// import ProductDeatils from './ProductDeatils'
-// const ProductCard = () => {
-//     return (
-//         <>
-//             <div>
-//                 <div className='text-center ' >
-//                     <div className='text-4xl mb-3'>
-//                         <span className='text-black mr-2'>Featured</span>
-//                         <span className='bg-gradient-to-l from-[#1E40AF] to-[#7F1D1D]  font-bold bg-clip-text text-transparent inline-block  cursor-pointer'>Products</span>
-//                     </div>
-//                     <p className='text-2xl text-gray-500'>Discover our handpicked selection of premium products designed for the modern lifestyle</p>
-//                     <ProductDeatils />
-//                 </div>
+import React from 'react';
+import ProductDetail from './ProductDeatils';
+import Bag from "../../assets/bag.jpg";
+import Headphone from "../../assets/headphone.jpg";
+import Phone from "../../assets/phonepic.png"
+import Watch from "../../assets/watch.jpg";
 
-//             </div>
-//         </>
-//     )
-// }
+const PRODUCTS = [
+    {
+        id: 1,
+        img: Headphone,
+        title: "Audio",
+        description: "Premium Wireless Headphones",
+        rating: 4,
+        reviews: 124,
+        price: 399,
+        salePrice: 299,
+        showNew: true,
+        showSale: true,
+    },
+    {
+        id: 2,
+        img: Watch,
+        title: "Wearables",
+        description: "Luxury Titanium Smartwatch",
+        rating: 4,
+        reviews: 89,
+        price: 599,
+        showNew: true,
+    },
+    {
+        id: 3,
+        img: Phone,
+        title: "Mobile",
+        description: "Premium Smartphone Pro",
+        rating: 4,
+        reviews: 256,
+        price: 999,
+        salePrice: 899,
+        showSale: true,
+    },
+    {
+        id: 4,
+        img: Bag,
+        title: "Accessories",
+        description: "Designer Leather Backpack",
+        rating: 4,
+        reviews: 78,
+        price: 249,
+        showSale: true,
+    },
+    {
+        id: 5,
+        img: Bag,
+        title: "Accessories",
+        description: "Designer Leather Backpack",
+        rating: 4,
+        reviews: 78,
+        price: 249,
+        showSale: true,
+    },
+];
 
-// export default ProductCard
-import React from "react";
-import ProductDetails from "./ProductDeatils"
-
-const ProductCard = () => {
+const ProductCard = ({
+    showTitle = true,
+    showRating = true,
+    showReviews = true,
+    showprice = true,
+    showSaleprice = true,
+    showNew = true,
+    showSale = true,
+    className = "w-full sm:w-[48%] xl:w-[32%]",
+}) => {
     return (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 p-6">
-            <ProductDetails
-                image="https://via.placeholder.com/300"
-                title="Smart Watch"
-                rating={4}
-                reviews={120}
-                price={199}
-                salePrice={149}
-                isSale={true}
-            />
-            <ProductDetails
-                image="https://via.placeholder.com/300"
-                title="Luxury Glasses"
-                rating={5}
-                reviews={75}
-                price={99}
-                isNew={true}
-            />
-            <ProductDetails
-                image="https://via.placeholder.com/300"
-                title="iPhone 14 Pro"
-                rating={5}
-                reviews={200}
-                price={999}
-                salePrice={899}
-                isSale={true}
-                isNew={true}
-            />
-        </div>
+        <>
+            <div className="container mx-auto px-4">
+                {showTitle && (
+                    <>
+                        <div className="text-center">
+                            <div className='flex justify-center mb-1'>
+                                <h1 className="text-[30px] font-bold text-black mr-2  ">
+                                    Featured
+                                </h1>
+                                <span className="bg-gradient-to-r from-[#4664c4] to-[#9e4444] bg-clip-text text-transparent text-[30px] font-bold">
+                                    Products
+                                </span>
+                            </div>
+                            <div className='mb-12 text-xl text-gray-500' >
+                                <p>Discover our handpicked selection of premium products designed for the modern lifestyle</p>
+                            </div>
+                        </div>
+
+                    </>
+                )}
+
+                <div className="flex flex-wrap justify-center gap-6">
+                    {PRODUCTS.map((product) => (
+                        <div key={product.id} className={className}>
+                            <ProductDetail
+                                product={product}
+                                showRating={showRating}
+                                showReviews={showReviews}
+                                showPrice={showprice}
+                                showSalePrice={showSaleprice}
+                                showNew={showNew}
+                                showSale={showSale}
+                            />
+                        </div>
+                    ))}
+                </div>
+            </div>
+            <div className='text-center mt-10' >
+                <button className="bg-gradient-to-r from-[#4664c4] to-[#9e4444] py-3 px-6 rounded-md text-white font-semibold cursor-pointer hover:opacity-90 transition">
+                    Load More Products
+                </button>
+            </div>
+        </>
     );
 };
 

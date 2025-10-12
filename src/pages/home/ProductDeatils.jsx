@@ -1,81 +1,111 @@
-import React from "react";
+import React, { useRef, useState } from "react";
+import { CiHeart } from "react-icons/ci";
+import { AiFillHeart } from "react-icons/ai";
 import { AiFillStar } from "react-icons/ai";
-import { FaHeart, FaShoppingCart } from "react-icons/fa";
+import { Toast } from 'primereact/toast';
 
-const ProductDetails = ({
-    image,
-    title,
-    rating,
-    reviews,
-    price,
-    salePrice,
-    isNew = false,
-    isSale = false,
+const ProductDeatils = ({
+
+
+    product,
+    showRating = true,
+    showReviews = true,
+    showprice = true,
+    showSaleprice = true,
+    showNew = true,
+    showSale = true,
+
 }) => {
+    const [isLiked, setIsLiked] = useState(false)
+    const toast = useRef(null)
+    const toggleLike = () => {
+        setIsLiked((prev) => !prev)
+        if (!isLiked) {
+            toast.current.show({
+                severity: 'success',
+                summary: "Added to Wishlist",
+                detail: "Product has been added to your wishlist!",
+                life: 3000
+            })
+        } else {
+            toast.current.show({
+                severity: 'info',
+                summary: "Removed from Wishlist",
+                detail: "Product has been removed from your wishlist!",
+                life: 3000
+            })
+        }
+
+    }
     return (
-        <div className="relative group bg-white rounded-lg shadow-md overflow-hidden transition hover:shadow-lg">
-            {/* Labels */}
-            {(isNew || isSale) && (
-                <div className="absolute top-3 left-3 flex gap-2">
-                    {isNew && (
-                        <span className="bg-green-600 text-white text-xs font-semibold px-2 py-1 rounded">
-                            New
-                        </span>
+        <>
+            <Toast ref={toast} position="top-right" />
+            <div className="relative  bg-white  py-2.5 px-2.5 group cursor-pointer rounded-lg  transition-all duration-300 hover:shadow-xl/30 shadow-blue-500 hover:-translate-y-7" >
+
+                <div className="absolute top-10 left-3 flex gap-2">
+                    {product?.showNew && (
+                        <span className="bg-blue-500 text-white rounded-full px-2 text-xs">New</span>
                     )}
-                    {isSale && (
-                        <span className="bg-red-600 text-white text-xs font-semibold px-2 py-1 rounded">
-                            Sale
-                        </span>
+                    {product?.showSale && (
+                        <span className="bg-[#7F1D1D] text-white rounded-full px-2 text-xs">Sale</span>
                     )}
                 </div>
-            )}
+                {/* image */}
+                <div className="w-full max-w-[400px] aspect-square"  >
+                    <img src={product?.img} alt={product?.title} className="object-cover  w-full h-full transform transition-transform duration-500 " />
+                    <div onClick={toggleLike} >
+                        {isLiked ? (
+                            <AiFillHeart className="absolute top-10 right-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-red-600  text-2xl  " />
 
-            {/* Product Image */}
-            <div className="relative">
-                <img src={image} alt={title} className="w-full h-56 object-cover" />
+                        ) : (
+                            <CiHeart className=" absolute top-10 right-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white text-2xl  text-blue-500" />
 
-                {/* Hover Icons */}
-                <div className="absolute inset-0 bg-black bg-opacity-30 opacity-0 group-hover:opacity-100 transition flex justify-center items-center gap-4">
-                    <button className="bg-white p-3 rounded-full shadow hover:bg-gray-200">
-                        <FaHeart className="text-red-500" />
-                    </button>
-                    <button className="bg-white p-3 rounded-full shadow hover:bg-gray-200">
-                        <FaShoppingCart className="text-green-600" />
-                    </button>
+                        )
+                        }
+                    </div>
                 </div>
+                {/* titile & description */}
+                <div className="space-y-2 mt-3" >
+                    <h1 className="font-semibold text-lg" >{product?.title}</h1>
+                    <p className="text-[#0F172A] text-lg font-medium group-hover:text-[#1E40AF] transition duration-300">
+                        {product.description}
+                    </p>
+                    {/* show rating & reviews */}
+                    {/* Rating */}
+                    <div className="flex items-center gap-5" >
+                        {showRating && (
+                            <div className="flex items-center ">
+                                {Array.from({ length: 5 }, (_, index) => (
+                                    <AiFillStar
+                                        key={index}
+                                        className={index < product?.rating ? "text-yellow-400" : "text-gray-300"}
+                                    />
+                                ))}
+
+                            </div>
+                        )}
+                        {showReviews && (
+                            <span className="text-gray-500 text-sm ml-1">({product?.reviews})</span>
+                        )}
+                    </div>
+                    {/* Price & salePrice */}
+                    {showprice && (
+                        <div className="flex items-center gap-5 " >
+                            {product?.salePrice && showSaleprice ? (
+                                <>
+                                    <span className="text-red-500 text-xl" >{product?.salePrice}</span>
+                                    <span className="line-through text-gray-500" >{product?.price}</span>
+                                </>
+                            ) : (
+                                <span className="text-blue-500 text-xl" >{product?.price}</span>
+                            )}
+                        </div>
+                    )}
+                </div>
+
             </div>
 
-            {/* Product Info */}
-            <div className="p-4">
-                <h3 className="text-lg font-semibold text-gray-800">{title}</h3>
-
-                {/* Rating */}
-                <div className="flex items-center gap-1 text-yellow-500 text-sm mt-1">
-                    {Array.from({ length: 5 }, (_, i) => (
-                        <AiFillStar
-                            key={i}
-                            className={i < rating ? "text-yellow-500" : "text-gray-300"}
-                        />
-                    ))}
-                    <span className="text-gray-600 text-sm">({reviews})</span>
-                </div>
-
-                {/* Price */}
-                <div className="mt-2 flex items-center gap-3">
-                    {salePrice ? (
-                        <>
-                            <span className="text-red-600 font-bold text-lg">
-                                ${salePrice}
-                            </span>
-                            <span className="line-through text-gray-400">${price}</span>
-                        </>
-                    ) : (
-                        <span className="text-gray-900 font-bold text-lg">${price}</span>
-                    )}
-                </div>
-            </div>
-        </div>
-    );
-};
-
-export default ProductDetails;
+        </>
+    )
+}
+export default ProductDeatils;

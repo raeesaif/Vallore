@@ -1,9 +1,9 @@
-import React, { useRef, useState } from "react";
+import React, { useContext, useRef, useState } from "react";
 import { CiHeart } from "react-icons/ci";
 import { AiFillHeart } from "react-icons/ai";
 import { AiFillStar } from "react-icons/ai";
 import { Toast } from 'primereact/toast';
-
+import { WishlistContext } from "../../context/WishlistContext";
 const ProductDeatils = ({
 
 
@@ -16,27 +16,28 @@ const ProductDeatils = ({
     showSale = true,
 
 }) => {
-    const [isLiked, setIsLiked] = useState(false)
     const toast = useRef(null)
-    const toggleLike = () => {
-        setIsLiked((prev) => !prev)
-        if (!isLiked) {
+    const { addToWishlist, removeFromWishlist, isInWishlist } = useContext(WishlistContext);
+    const isLiked = isInWishlist(product.id);
+    const toggleWishlist = () => {
+        if (isLiked) {
+            removeFromWishlist(product.id);
             toast.current.show({
-                severity: 'success',
-                summary: "Added to Wishlist",
-                detail: "Product has been added to your wishlist!",
-                life: 3000
-            })
+                severity: "info",
+                summary: "Removed",
+                detail: "Removed from wishlist",
+                life: 3000,
+            });
         } else {
+            addToWishlist(product);
             toast.current.show({
-                severity: 'info',
-                summary: "Removed from Wishlist",
-                detail: "Product has been removed from your wishlist!",
-                life: 3000
-            })
+                severity: "success",
+                summary: "Added",
+                detail: "Added to wishlist",
+                life: 3000,
+            });
         }
-
-    }
+    };
     return (
         <>
             <Toast ref={toast} position="top-right" />
@@ -53,15 +54,13 @@ const ProductDeatils = ({
                 {/* image */}
                 <div className="w-full max-w-[400px] aspect-square"  >
                     <img src={product?.img} alt={product?.title} className="object-cover  w-full h-full transform transition-transform duration-500 " />
-                    <div onClick={toggleLike} >
+                    <div onClick={toggleWishlist} >
                         {isLiked ? (
                             <AiFillHeart className="absolute top-10 right-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-red-600  text-2xl  " />
 
                         ) : (
                             <CiHeart className=" absolute top-10 right-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white text-2xl  text-blue-500" />
-
-                        )
-                        }
+                        )}
                     </div>
                 </div>
                 {/* titile & description */}
